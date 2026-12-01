@@ -222,6 +222,7 @@ Do not place keypairs or API credentials in source control.
 cargo fmt --all --check
 cargo clippy --locked --all-targets --all-features -- -D warnings
 cargo test --locked --all-features
+sh scripts/verify-dalek-backend.sh
 cargo build --locked --release
 cd scripts
 npm ci

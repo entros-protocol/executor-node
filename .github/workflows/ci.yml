@@ -42,7 +42,7 @@ jobs:
 
       - name: Verify Rust version
         run: |
-          rustc --version --verbose | grep --fixed-strings "release: 1.91.0"
+          rustc --version --verbose | grep --fixed-strings --line-regexp "release: 1.91.0"
 
       - name: Restore Cargo downloads
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -61,6 +61,9 @@ jobs:
 
       - name: Run tests
         run: cargo test --locked --all-features
+
+      - name: Verify the Dalek backend
+        run: sh scripts/verify-dalek-backend.sh
 
       - name: Build release binary
         run: cargo build --locked --release

@@ -29,8 +29,12 @@ Run the checks for the language you touched.
 cargo fmt --all --check
 cargo clippy --locked --all-targets --all-features -- -D warnings
 cargo test --locked --all-features
+sh scripts/verify-dalek-backend.sh
 cargo build --locked --release
+cargo audit
 ```
+
+The dependency check verifies the compiled Dalek backend. The deployment image runs the same check.
 
 **Scoring signer**
 
